@@ -25,7 +25,7 @@ with hidden():
 
     from ._agg_base import RankResult, SKCDecisionMakerABC
     from ..core import Objective
-    from ..utils import doc_inherit, rank
+    from ..utils import check_distance_metric, doc_inherit, rank
 
 # =============================================================================
 # ERVD
@@ -155,11 +155,7 @@ class ERVD(SKCDecisionMakerABC):
         metric=w_minkowski,
         w_metric=True,
     ):
-        if not callable(metric) and metric not in distance._METRICS_NAMES:
-            metrics = ", ".join(f"'{m}'" for m in distance._METRICS_NAMES)
-            raise ValueError(
-                f"Invalid metric '{metric}'. Plese choose from: {metrics}"
-            )
+        check_distance_metric(metric)
 
         self._metric = metric
         self._lambd = lambda_value

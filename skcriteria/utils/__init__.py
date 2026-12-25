@@ -22,6 +22,7 @@ from .cmanagers import df_temporal_header, hidden
 from .cycle_removal import generate_acyclic_graphs
 from .deprecate import deprecated, will_change
 from .dict_cmp import dict_allclose
+from .distance_metrics import check_distance_metric
 from .doctools import doc_inherit
 from .object_diff import DiffEqualityMixin, diff
 from .unames import unique_names
@@ -33,6 +34,7 @@ from .unames import unique_names
 
 __all__ = [
     "AccessorABC",
+    "check_distance_metric",
     "generate_acyclic_graphs",
     "doc_inherit",
     "deprecated",
